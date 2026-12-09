@@ -1,0 +1,32 @@
+# python
+__pycache__/
+*.pyc
+.venv/
+backend/data/
+runtime/
+
+# node
+node_modules/
+frontend/dist/
+
+# misc
+*.log
+.DS_Store
+
+# 인증 정보·비밀 파일 — USB에는 보관하되 Git에는 포함하지 않음
+.env
+*.pem
+*.key
+secrets/
+backend/data/*.db
+
+# 개인 검증 자료 및 로컬 데이터
+/docs/validation/
+/demo_data/hanbit_semiconductor/v[1-3]/
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+*.tmp
+*.tmp.*
