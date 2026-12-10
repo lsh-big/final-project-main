@@ -39,7 +39,7 @@ h1 { margin-block: .65rem 1.25rem; font-size: clamp(2.5rem, 8vw, 5.75rem); line-
 .button-secondary:hover { background: #234b3f; }
 .button-outline { border-color: #8aa79a; color: #124d38; }
 .button-outline:hover { background: #eaf5ed; }
-.work, .details-inner, .evidence { padding-block: clamp(3rem, 7vw, 5.4rem); }
+.work, .details-inner, .team, .evidence { padding-block: clamp(3rem, 7vw, 5.4rem); }
 .section-heading { margin-bottom: 1.8rem; }
 h2 { font-size: clamp(1.65rem, 4.3vw, 2.65rem); line-height: 1.24; letter-spacing: -.06em; }
 .section-heading p, .evidence p { max-width: 45rem; margin-top: .65rem; color: var(--muted); }
@@ -51,16 +51,20 @@ figcaption { padding: .65rem 1rem; border-top: 1px solid var(--line); background
 .workflow span { color: var(--muted); font-size: .9rem; }
 .details { background: #ebf3ed; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
-.cards article { padding: 1.4rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--paper); }
+.cards > * { padding: 1.4rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--paper); }
 .cards h3 { margin-bottom: .65rem; font-size: 1.13rem; }
 .cards p { color: var(--muted); }
-.evidence { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.4rem; }
+.team-members { list-style: none; padding: 0; margin: 0; }
+.team-members .team-member-owner { background: #eaf5ed; border-color: #91bca8; }
+.evidence { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.4rem; border-top: 1px solid var(--line); }
 .evidence .stack { color: #285f4a; font-size: .95rem; font-weight: 700; }
 .site-footer { border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
 .site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; padding-block: 1.2rem; }
 
 @media (max-width: 43rem) {
   .wrap { width: calc(100% - 2rem); }
+  .navigation { gap: .6rem; }
+  .nav-links { gap: .65rem; font-size: .85rem; }
   .workflow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: 1fr; }
 }
