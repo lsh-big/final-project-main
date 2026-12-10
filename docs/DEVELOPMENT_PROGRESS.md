@@ -7,6 +7,14 @@
 
 - 완료: 20 / 20단계 — 이후 Phase A~E(정식 전환)는 `DEVELOPMENT_PLAN.md` 참조
 
+## 2026-12-10 개인 저장소 포트폴리오 공개
+
+- 목표는 GitHub Pages 첫 화면에 내부 데이터 관리 포트폴리오를 제공하고 README에서 연결하는 것이었다.
+- 첫 화면에 서비스·PDF·README 이동 버튼을 배치하고 로컬 데모의 업로드 미리보기 화면을 사용했다. README 상단에 웹 포트폴리오와 PDF 링크를 추가했다.
+- Edge에서 화면 너비 1440px·390px·320px의 레이아웃, 키보드 이동, 이미지와 PDF 연결을 확인했다. 백엔드 pytest 244건과 프런트엔드 빌드가 통과했다. 프런트엔드 빌드에는 번들 크기 경고가 표시됐다.
+- 승인받은 개인 저장소 `lsh-big/final-project-main`의 커밋 `cadaf5b`로 GitHub Pages 배포에 성공했다. 공개 첫 화면과 CSS·이미지·PDF 응답, 원격 README 링크를 확인했다.
+- 웹 포트폴리오와 PDF 첫 페이지에 송성근·안종범·이승호의 프로젝트 기여 영역을 추가했다. Edge 3가지 화면 너비, PDF 3쪽과 한글 텍스트, 백엔드 pytest 244건 및 프런트엔드 빌드를 다시 확인했다. 커밋 `d22c33a`의 Pages 배포 후 공개 화면의 팀원 이름과 PDF 파일 해시를 검증했다.
+
 ## 2026-12-07 금융·경제 지표 문구 및 조회 성능
 
 - `CompanyExternalAnalysis.jsx`의 제목·설명·버튼·분석 카드·상태 문구와 `management_analysis.py`의 권한 오류 문구를 UTF-8 한글로 복구했다. `Finance.jsx`에서 종합 화면 상세 버튼을 기존 탭에 연결했다.
@@ -1370,3 +1378,11 @@
 - 보류 과제는 TiDB 영구 저장, ERP v5, 추가 위험 알림, RAG, Tool Calling, PDF·이메일, 성과 자동 평가, 신규 AI 분석의 추천 시뮬레이션 조건 실제 검증이다.
 - 통합 커밋 `964ef31`의 [첫 GitHub Actions 실행](https://github.com/tjdrms8353-spec/final-project/actions/runs/48226805686)에서 프런트엔드 빌드는 통과했다. 백엔드는 앞선 파이프라인 테스트와 중복 방지 테스트가 같은 기업·기준월의 알림을 공유해 1건 실패했다(237건 통과, 6건 건너뜀). 중복 방지 테스트에 독립 기업을 사용하고 기존 건수·등급 변경·확인 상태 검증을 유지했다. 관련 테스트 2건이 로컬에서 통과했다.
 - CI 수정 커밋 `9c3b629`을 개인 브랜치와 `develop`에 반영했다. GitHub Actions에서 전체 백엔드 pytest 238건 통과·6건 건너뜀과 프런트엔드 빌드 통과를 확인했다. [GitHub Actions 실행 결과](https://github.com/tjdrms8353-spec/final-project/actions/runs/48227059971)
+
+## 2026-12-09 — AWS EC2 프런트엔드 배포
+
+- 작업 목표는 lshfinal.duckdns.org에서 dayribbon 웹 화면을 공개하는 것이었다.
+- GitHub 커밋 765a8ba로 Vite 빌드를 실행하고, AWS EC2에서 Caddy로 SPA를 제공했다. DuckDNS는 EC2 공개 IPv4를 가리킨다.
+- 동일 도메인의 /api 요청은 기존 Render FastAPI로 전달한다. 데이터베이스는 기존 TiDB 연결을 사용한다.
+- HTTP에서 HTTPS로 전환되는 308 응답과 HTTPS 화면, JavaScript·CSS, /api/health 및 /api/health/db의 200 응답을 확인했다. Chrome에서 React 로그인 화면과 비밀번호 입력란을 확인했다.
+- Windows OpenSSH 키 권한 오류는 기존 키로 별도 SSH 클라이언트를 사용해 해결했다. Render API의 첫 헬스체크 시간 초과는 재시도 후 정상 응답을 확인했다. Vite 빌드에는 번들 크기 경고가 있었다.
