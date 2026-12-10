@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="dayribbon 프로젝트 포트폴리오. 중소기업 BI의 내부 데이터 관리, 업로드 검증, 변경 이력 및 월별 매출 대사를 소개합니다.">
+  <meta name="theme-color" content="#102e28">
+  <title>dayribbon 포트폴리오 · 내부 데이터 관리</title>
+  <link rel="stylesheet" href="docs/portfolio.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#content">본문으로 이동</a>
+  <header class="site-header">
+    <nav class="wrap navigation" aria-label="주 메뉴">
+      <a class="wordmark" href="./" aria-label="dayribbon 포트폴리오 첫 화면">dayribbon<span>.</span></a>
+      <div class="nav-links">
+        <a href="#work">구현 내용</a>
+        <a href="https://github.com/lsh-big/final-project-main#readme">GitHub</a>
+      </div>
+    </nav>
+  </header>
+  <main id="content">
+    <section class="hero" aria-labelledby="portfolio-title">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">중소기업 경영 BI · 프로젝트 포트폴리오</p>
+        <h1 id="portfolio-title">내부 데이터 관리</h1>
+        <p class="hero-description">월별 실적을 경영 분석에 활용할 수 있도록, 파일 검증과 변경값 비교부터 등록 확정과 이력 조회까지 연결했습니다.</p>
+        <div class="actions">
+          <a class="button button-primary" href="https://dayribbon-web.onrender.com/">서비스 페이지 열기 <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="docs/dayribbon_프로젝트_포트폴리오.pdf">포트폴리오 PDF 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="wrap work" aria-labelledby="work-title">
+      <div class="section-heading">
+        <h2 id="work-title">저장 전, 바뀌는 값을 확인합니다</h2>
+        <p>같은 월의 실적 파일을 다시 올렸을 때 기존 데이터에 어떤 변경이 생기는지, 실제 저장 전에 확인할 수 있도록 설계했습니다.</p>
+      </div>
+      <figure>
+        <img src="docs/portfolio-preview.png" width="1152" height="314" alt="데모 월별 재무 업로드 결과에서 갱신 1건과 매출의 기존 값 및 변경 값을 나란히 표시한 화면">
+        <figcaption>로컬 데모 화면 · 월별 재무 업로드 미리보기</figcaption>
+      </figure>
+      <ol class="workflow" aria-label="실적 등록 흐름">
+        <li><strong>입력</strong><span>직접 입력 및 Excel·CSV·월별 손익계산서 PDF</span></li>
+        <li><strong>검증</strong><span>필수값, 기준 월, 금액 형식, 중복 확인</span></li>
+        <li><strong>비교</strong><span>신규·갱신·변경 없음 분류와 변경값 검토</span></li>
+        <li><strong>확정</strong><span>재검증 후 실적과 변경 이력 반영</span></li>
+      </ol>
+    </section>
+
+    <section class="details" aria-labelledby="details-title">
+      <div class="wrap details-inner">
+        <div class="section-heading">
+          <h2 id="details-title">재무 데이터의 정합성과 추적성</h2>
+          <p>월별 재무, 제품별 실적, 거래처별 실적, 원자재 구매의 네 가지 데이터를 관리합니다.</p>
+        </div>
+        <div class="cards">
+          <article>
+            <h3>확정 직전 재검증</h3>
+            <p>미리보기 이후 파일이나 기존 값이 달라졌으면 확정을 중단하고, 최신 상태에서 다시 검토하도록 안내합니다.</p>
+          </article>
+          <article>
+            <h3>변경 근거와 복원</h3>
+            <p>등록 경로와 변경 전후 값을 이력에 남깁니다. 쓰기 권한이 있는 사용자는 삭제 전 값을 확인한 뒤 실적을 복원할 수 있습니다.</p>
+          </article>
+          <article>
+            <h3>월별 매출 대사</h3>
+            <p>월별 총매출과 거래처별 매출 합계의 차이를 계산하고, 전체 거래처 집계가 확인된 경우에 일치 여부를 표시합니다.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap evidence" aria-labelledby="evidence-title">
+      <div>
+        <h2 id="evidence-title">구현 근거</h2>
+        <p>로컬 SQLite 환경에서 선별 회귀 테스트 41건을 통과했습니다. 업로드 검증, PDF 등록, 변경 이력과 복원, 매출 대사를 확인했습니다.</p>
+        <p class="stack">React · FastAPI · SQLAlchemy · Pandas · openpyxl · pypdf</p>
+      </div>
+      <a class="button button-outline" href="https://github.com/lsh-big/final-project-main#readme">프로젝트 README 보기 <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>dayribbon 프로젝트 포트폴리오</span><a href="#top">맨 위로 ↑</a></div>
+  </footer>
+</body>
+</html>
